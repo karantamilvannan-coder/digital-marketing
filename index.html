@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PK Restaurant | Reserve Table & Menu</title>
+
+  <!-- Poppins for headlines -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #8b0000;
+      --primary-soft: rgba(139, 0, 0, 0.9);
+      --secondary: #f5f5f5;
+      --dark: #151515;
+      --light: #ffffff;
+      --accent: #f4c430;
+      --card-bg: rgba(255, 255, 255, 0.9);
+      --shadow-soft: 0 18px 45px rgba(0,0,0,0.18);
+      --radius-lg: 18px;
+      --transition-fast: 200ms ease-out;
+      --transition-med: 320ms ease;
+      --bg-gradient: radial-gradient(circle at top left, #ffe9d6 0, #f6f2ff 35%, #f4f4f4 70%, #ececec 100%);
+      --text-color: #151515;
+      --muted-text: #555;
+      --card-border: rgba(255,255,255,0.7);
+      --header-bg: linear-gradient(to right, rgba(21,21,21,0.88), rgba(60,0,0,0.94));
+      --footer-bg: #101010;
+      --menu-card-bg: rgba(255,255,255,0.9);
+    }
+
+    /* Dark theme vars */
+    .dark {
+      --bg-gradient: radial-gradient(circle at top left, #1b1b1b 0, #101010 40%, #070707 100%);
+      --text-color: #e5e5e5;
+      --muted-text: #aaaaaa;
+      --card-bg: rgba(20,20,20,0.95);
+      --card-border: rgba(255,255,255,0.1);
+      --header-bg: linear-gradient(to right, rgba(6,6,6,0.95), rgba(40,0,0,0.97));
+      --footer-bg: #000000;
+      --menu-card-bg: rgba(24,24,24,0.97);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text-color);
+      line-height: 1.5;
+      scroll-behavior: smooth;
+      opacity: 0;
+      animation: bodyFadeIn 700ms ease-out forwards;
+    }
+
+    /* Use Poppins for headlines */
+    h1, h2, h3, .hero h2, .brand h1 {
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-weight: 600;
+    }
+
+    .brand h1 {
+      font-weight: 700;
+    }
+
+    .hero h2 {
+      font-weight: 700;
+    }
+
+    .max-width {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    a {
+      transition: color var(--transition-fast);
+    }
+
+    /* Header & Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(14px);
+      background: var(--header-bg);
+      color: var(--light);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.25);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 20px;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand img {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+      border: 2px solid rgba(255,255,255,0.7);
+    }
+
+    .brand h1 {
+      font-size: 22px;
+      letter-spacing: 1px;
+    }
+
+    .brand small {
+      display: block;
+      font-size: 11px;
+      opacity: 0.8;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    nav a {
+      color: var(--light);
+      text-decoration: none;
+      font-size: 14px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+
+    nav a:hover {
+      border-color: rgba(255,255,255,0.7);
+      background: rgba(255,255,255,0.08);
+    }
+
+    .nav-cta {
+      background: var(--accent);
+      color: #000;
+      font-weight: 600;
+      border-radius: 999px;
+      padding: 7px 16px;
+      margin-left: 6px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+      cursor: pointer;
+      border: none;
+      font-size: 14px;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+      background: #ffd54a;
+    }
+
+    /* Dark mode toggle */
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border-radius: 999px;
+      padding: 4px 9px;
+      background: rgba(0,0,0,0.2);
+      border: 1px solid rgba(255,255,255,0.35);
+      cursor: pointer;
+      font-size: 11px;
+      color: var(--light);
+    }
+
+    .theme-toggle input {
+      display: none;
+    }
+
+    .toggle-pill {
+      width: 34px;
+      height: 18px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.25);
+      position: relative;
+      transition: background var(--transition-fast);
+    }
+
+    .toggle-thumb {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #fff;
+      top: 1px;
+      left: 2px;
+      transition: transform var(--transition-fast);
+    }
+
+    .dark .toggle-pill {
+      background: rgba(255,255,255,0.4);
+    }
+
+    .dark .toggle-thumb {
+      transform: translateX(14px);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 70px 0 60px;
+      animation: sectionFadeUp 700ms ease-out 80ms both;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-text {}
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.9);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.18);
+      font-size: 11px;
+      margin-bottom: 12px;
+      color: #111;
+    }
+
+    .dark .hero-badge {
+      background: rgba(0,0,0,0.85);
+      color: #f5f5f5;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+    }
+
+    .hero-badge span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #18c964;
+      box-shadow: 0 0 8px rgba(24,201,100,0.9);
+    }
+
+    .hero h2 {
+      font-size: 34px;
+      line-height: 1.2;
+      margin-bottom: 10px;
+      color: var(--text-color);
+    }
+
+    .hero h2 span {
+      color: var(--primary);
+    }
+
+    .hero p {
+      max-width: 520px;
+      font-size: 15px;
+      color: var(--muted-text);
+      margin-bottom: 18px;
+    }
+
+    .hero-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+      font-size: 12px;
+    }
+
+    .hero-chip {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.9);
+      border: 1px solid rgba(0,0,0,0.06);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.1);
+      color: #111;
+    }
+
+    .dark .hero-chip {
+      background: rgba(0,0,0,0.9);
+      border-color: rgba(255,255,255,0.1);
+      color: #f3f3f3;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.5);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      transition: transform var(--transition-med), box-shadow var(--transition-med), background var(--transition-med), color var(--transition-med);
+    }
+
+    .btn-primary {
+      background: var(--primary-soft);
+      color: var(--light);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 22px 50px rgba(0,0,0,0.35);
+      background: #a00000;
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.7);
+      color: #111;
+      border: 1px solid rgba(0,0,0,0.1);
+    }
+
+    .dark .btn-secondary {
+      background: rgba(0,0,0,0.8);
+      color: #f5f5f5;
+      border-color: rgba(255,255,255,0.25);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.95);
+      transform: translateY(-1px);
+      box-shadow: 0 14px 30px rgba(0,0,0,0.18);
+    }
+
+    .dark .btn-secondary:hover {
+      background: rgba(20,20,20,0.95);
+      box-shadow: 0 14px 30px rgba(0,0,0,0.7);
+    }
+
+    .hero-note {
+      font-size: 11px;
+      color: var(--muted-text);
+      margin-top: 10px;
+    }
+
+    .hero-media {
+      position: relative;
+      animation: floatIn 700ms ease-out 140ms both;
+    }
+
+    .hero-card {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.45);
+      transform-origin: center;
+      transform: perspective(900px) rotateY(-10deg) rotateX(4deg);
+      transition: transform 500ms ease, box-shadow 500ms ease;
+    }
+
+    .hero-card img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-gradient {
+      position: absolute;
+      inset: -14%;
+      background: radial-gradient(circle at top, rgba(255,255,255,0.35), transparent 60%),
+                  radial-gradient(circle at bottom, rgba(139,0,0,0.55), transparent 65%);
+      mix-blend-mode: soft-light;
+      pointer-events: none;
+    }
+
+    .hero-floating-tag {
+      position: absolute;
+      bottom: -14px;
+      right: 8px;
+      background: rgba(0,0,0,0.9);
+      color: var(--light);
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 11px;
+      box-shadow: 0 14px 34px rgba(0,0,0,0.55);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      animation: floatTag 4s ease-in-out infinite;
+    }
+
+    .hero-floating-tag span {
+      font-size: 18px;
+    }
+
+    .hero-media:hover .hero-card {
+      transform: perspective(900px) rotateY(-4deg) rotateX(0deg) translateY(-4px);
+      box-shadow: 0 32px 70px rgba(0,0,0,0.6);
+    }
+
+    section {
+      padding: 40px 0 30px;
+    }
+
+    h2.section-title {
+      font-size: 22px;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .section-subtitle {
+      font-size: 13px;
+      color: var(--muted-text);
+      margin-bottom: 18px;
+    }
+
+    /* Menu Section */
+    .menu {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 22px;
+    }
+
+    .menu-item {
+      background: var(--menu-card-bg);
+      border-radius: var(--radius-lg);
+      padding: 14px 14px 16px;
+      box-shadow: 0 16px 35px rgba(0,0,0,0.18);
+      position: relative;
+      overflow: hidden;
+      transform: translateY(18px);
+      opacity: 0;
+      transition:
+        transform 380ms cubic-bezier(0.22, 0.61, 0.36, 1),
+        opacity 380ms ease,
+        box-shadow var(--transition-med),
+        transform 220ms ease-out;
+      border: 1px solid var(--card-border);
+    }
+
+    .menu-item::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.5), transparent 40%, rgba(255,255,255,0.3));
+      opacity: 0;
+      transition: opacity var(--transition-med);
+      pointer-events: none;
+    }
+
+    .dark .menu-item::before {
+      background: linear-gradient(135deg, rgba(255,255,255,0.12), transparent 40%, rgba(255,255,255,0.06));
+    }
+
+    .menu-item img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      border-radius: 14px;
+      margin-bottom: 10px;
+      transform: scale(1.02);
+      transition: transform 350ms ease-out;
+    }
+
+    .menu-item h3 {
+      margin-bottom: 4px;
+      font-size: 17px;
+    }
+
+    .menu-item p {
+      font-size: 13px;
+      color: var(--muted-text);
+      margin-bottom: 6px;
+    }
+
+    .menu-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 6px;
+    }
+
+    .price {
+      font-weight: bold;
+      color: var(--primary);
+      font-size: 15px;
+    }
+
+    .status {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.06);
+    }
+
+    .available {
+      color: #0a7a32;
+      background: rgba(10,122,50,0.06);
+    }
+
+    .soldout {
+      color: #ff6b6b;
+      background: rgba(255,107,107,0.08);
+    }
+
+    .menu-item:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 26px 60px rgba(0,0,0,0.28);
+    }
+
+    .menu-item:hover::before {
+      opacity: 1;
+    }
+
+    .menu-item:hover img {
+      transform: scale(1.06);
+    }
+
+    /* Reservation Section */
+    .reserve-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 26px;
+      align-items: flex-start;
+    }
+
+    .reservation-form {
+      background: radial-gradient(circle at top left, var(--card-bg), var(--card-bg));
+      padding: 22px 20px;
+      border-radius: var(--radius-lg);
+      box-shadow: 0 18px 45px rgba(0,0,0,0.2);
+      border: 1px solid var(--card-border);
+      position: relative;
+      overflow: hidden;
+      animation: sectionFadeUp 700ms ease-out 120ms both;
+    }
+
+    .reservation-form::after {
+      content: "";
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(244,196,48,0.35), transparent 70%);
+      top: -40px;
+      right: -40px;
+      pointer-events: none;
+    }
+
+    .reservation-form h3 {
+      font-size: 17px;
+      margin-bottom: 4px;
+    }
+
+    .reservation-form p {
+      font-size: 12px;
+      color: var(--muted-text);
+      margin-bottom: 8px;
+    }
+
+    .reservation-form label {
+      display: block;
+      margin-top: 12px;
+      font-size: 13px;
+    }
+
+    .reservation-form input,
+    .reservation-form select {
+      width: 100%;
+      padding: 9px;
+      margin-top: 6px;
+      border-radius: 8px;
+      border: 1px solid rgba(0,0,0,0.18);
+      font-size: 14px;
+      background: rgba(255,255,255,0.9);
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast), transform var(--transition-fast);
+      color: #111;
+    }
+
+    .dark .reservation-form input,
+    .dark .reservation-form select {
+      background: rgba(0,0,0,0.75);
+      border-color: rgba(255,255,255,0.22);
+      color: #f5f5f5;
+    }
+
+    .reservation-form input:focus,
+    .reservation-form select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px rgba(139,0,0,0.32);
+      background: #fff;
+      transform: translateY(-1px);
+    }
+
+    .dark .reservation-form input:focus,
+    .dark .reservation-form select:focus {
+      background: #111;
+    }
+
+    .hint {
+      font-size: 11px;
+      color: var(--muted-text);
+      margin-top: 3px;
+    }
+
+    .reservation-form button {
+      margin-top: 18px;
+      width: 100%;
+      padding: 11px;
+      background: var(--primary-soft);
+      color: var(--light);
+      border: none;
+      border-radius: 999px;
+      font-size: 15px;
+      cursor: pointer;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      box-shadow: var(--shadow-soft);
+      transition: transform var(--transition-med), box-shadow var(--transition-med), background var(--transition-med);
+    }
+
+    .reservation-form button:hover {
+      background: #a00000;
+      transform: translateY(-2px);
+      box-shadow: 0 26px 70px rgba(0,0,0,0.45);
+    }
+
+    .reserve-info {
+      font-size: 13px;
+      color: var(--muted-text);
+      padding: 10px 6px;
+      animation: sectionFadeUp 700ms ease-out 180ms both;
+    }
+
+    .reserve-info p {
+      margin-bottom: 10px;
+    }
+
+    .reserve-pill {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.06);
+      font-size: 11px;
+      color: var(--text-color);
+    }
+
+    .dark .reserve-pill {
+      background: rgba(255,255,255,0.12);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 16px;
+      background: #111;
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      box-shadow: 0 14px 35px rgba(0,0,0,0.6);
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+      transition: opacity 260ms ease, transform 260ms ease;
+      z-index: 200;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    /* Footer with fade-in */
+    footer {
+      background: var(--footer-bg);
+      color: #aaa;
+      text-align: center;
+      padding: 16px 10px 18px;
+      font-size: 12px;
+      margin-top: 40px;
+      animation: footerFade 800ms ease-out 200ms both;
+    }
+
+    footer span {
+      color: var(--accent);
+    }
+
+    /* Animations */
+    @keyframes bodyFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes sectionFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes floatIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes floatTag {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    @keyframes footerFade {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+      }
+      .hero-media {
+        order: -1;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+      nav {
+        align-self: stretch;
+        justify-content: flex-end;
+      }
+      .hero {
+        padding: 54px 0 46px;
+      }
+      .hero-card img {
+        height: 220px;
+      }
+      .reserve-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero h2 {
+        font-size: 26px;
+      }
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .toast {
+        left: 10px;
+        right: 10px;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <img src="https://yt3.googleusercontent.com/fGn_De-Tq4PaLdNv5HwuOapsYGMgdAS61wiRir0Dc5XwwoFdZQURLxU8ecL8m_X9NdzETbPssos=s900-c-k-c0x00ffffff-no-rj" alt="PK Restaurant logo">
+        <div>
+          <h1>PK Restaurant</h1>
+          <small>Authentic Indian flavours in Coimbatore</small>
+        </div>
+      </div>
+      <nav>
+        <a href="#menu">Menu</a>
+        <a href="#reserve">Reserve</a>
+        <button class="nav-cta" onclick="scrollToReserve()">Book Now</button>
+
+        <label class="theme-toggle" aria-label="Toggle dark mode">
+          <span>☀</span>
+          <div class="toggle-pill">
+            <div class="toggle-thumb"></div>
+          </div>
+          <span>🌙</span>
+          <input type="checkbox" id="themeSwitch" />
+        </label>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="max-width">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <div class="hero-badge">
+            <span></span> Tonight’s special: Chef’s Signature Biryani
+          </div>
+          <h2>Comforting <span>Indian food</span> for every mood.</h2>
+          <p>Discover fragrant biryanis, buttery curries, and crispy dosas in a warm, modern setting. Reserve your table in a few taps and simply walk in.</p>
+
+          <div class="hero-highlights">
+            <div class="hero-chip">✔ Same‑day reservations</div>
+            <div class="hero-chip">✔ Family‑friendly ambience</div>
+            <div class="hero-chip">✔ Vegetarian & non‑veg specials</div>
+          </div>
+
+          <div class="hero-actions">
+            <button class="btn-primary" onclick="scrollToReserve()">Reserve a Table</button>
+            <button class="btn-secondary" onclick="scrollToMenu()">Browse Menu</button>
+          </div>
+
+          <div class="hero-note">No prepayment needed. Modify or cancel over a quick call.</div>
+        </div>
+
+        <div class="hero-media">
+          <div class="hero-card">
+            <img src="https://images.unsplash.com/photo-1543353071-873f17a7a088?auto=format&fit=crop&w=1400&q=80" alt="Restaurant ambience">
+          </div>
+          <div class="hero-gradient"></div>
+          <div class="hero-floating-tag">
+            <span>★</span>
+            <div>
+              Top rated by local food lovers<br>
+              <strong>“Perfect weekend dinner spot”</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu Section -->
+  <section id="menu">
+    <div class="max-width">
+      <h2 class="section-title">Available Foods</h2>
+      <p class="section-subtitle">Freshly prepared dishes with premium ingredients, carefully plated for a memorable dining experience.</p>
+
+      <div class="menu">
+        <div class="menu-item reveal">
+          <img src="https://vismaifood.com/storage/app/uploads/public/6a7/ddf/c53/thumb__1200_0_0_0_auto.jpg" alt="Hyderabadi Chicken Biryani">
+          <h3>Hyderabadi Chicken Biryani</h3>
+          <p>Authentic dum-style biryani layered with aromatic basmati rice and slow‑cooked chicken.</p>
+          <div class="menu-meta">
+            <div class="price">₹280</div>
+            <div class="status available">Available</div>
+          </div>
+        </div>
+
+        <div class="menu-item reveal">
+          <img src="https://images.unsplash.com/photo-1628294895950-9805252327bc" alt="Paneer Butter Masala">
+          <h3>Paneer Butter Masala</h3>
+          <p>Silky tomato‑butter gravy with melt‑in‑mouth paneer cubes, mild and comforting.</p>
+          <div class="menu-meta">
+            <div class="price">₹230</div>
+            <div class="status available">Available</div>
+          </div>
+        </div>
+
+        <div class="menu-item reveal">
+          <img src="https://images.unsplash.com/photo-1606491956689-2ea866880c84" alt="Masala Dosa">
+          <h3>Masala Dosa</h3>
+          <p>Golden crispy dosa wrapped around spiced potato filling, served with chutneys & sambar.</p>
+          <div class="menu-meta">
+            <div class="price">₹130</div>
+            <div class="status available">Available</div>
+          </div>
+        </div>
+
+        <div class="menu-item reveal">
+          <img src="https://img.freepik.com/premium-photo/butter-naan-with-chicken-curry_187678-99.jpg" alt="Butter Naan & Curry">
+          <h3>Butter Naan & Curry</h3>
+          <p>Soft, buttery naans paired with our chef’s special slow‑simmered curry.</p>
+          <div class="menu-meta">
+            <div class="price">₹190</div>
+            <div class="status soldout">Sold Out</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reservation Section -->
+  <section id="reserve">
+    <div class="max-width">
+      <h2 class="section-title">Reserve a Table</h2>
+      <p class="section-subtitle">Tell us when you’re visiting and how many guests you’re bringing. We’ll take care of the rest.</p>
+
+      <div class="reserve-layout">
+        <form class="reservation-form" onsubmit="reserveTable(event)">
+          <h3>Quick booking</h3>
+          <p>Instant confirmation saved on this device. Show your name at the entrance.</p>
+
+          <label for="name">Name</label>
+          <input type="text" id="name" required placeholder="Full name" />
+
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" required placeholder="10-digit mobile number" pattern="[0-9]{10}" />
+          <div class="hint">Used only to confirm or update your reservation.</div>
+
+          <label for="date">Date</label>
+          <input type="date" id="date" required />
+
+          <label for="time">Time</label>
+          <input type="time" id="time" required />
+
+          <label for="guests">Number of Guests</label>
+          <select id="guests">
+            <option>1</option>
+            <option>2</option>
+            <option>3</option>
+            <option>4</option>
+            <option>5+</option>
+          </select>
+
+          <button type="submit">Reserve Now</button>
+        </form>
+
+        <div class="reserve-info">
+          <p><span class="reserve-pill">Timings</span></p>
+          <p><strong>Lunch:</strong> 12:00 PM – 3:30 PM<br>
+             <strong>Dinner:</strong> 7:00 PM – 11:00 PM</p>
+
+          <p><span class="reserve-pill">Location</span></p>
+          <p>Coimbatore, Tamil Nadu – easy access with parking. Add your exact address and landmarks here.</p>
+
+          <p><span class="reserve-pill">Large groups</span></p>
+          <p>For 8+ guests or special celebrations, please call the restaurant directly so we can arrange seating and décor.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 <span>PK Restaurant</span>. All Rights Reserved.</p>
+  </footer>
+
+  <div class="toast" id="toast">Reservation confirmed!</div>
+
+  <script>
+    // Smooth scroll
+    function scrollToReserve() {
+      document.getElementById('reserve').scrollIntoView({ behavior: 'smooth' });
+    }
+    function scrollToMenu() {
+      document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Set min date
+    function setMinDate() {
+      const dateInput = document.getElementById('date');
+      const today = new Date();
+      const yyyy = today.getFullYear();
+      const mm = String(today.getMonth() + 1).padStart(2, '0');
+      const dd = String(today.getDate()).padStart(2, '0');
+      dateInput.min = `${yyyy}-${mm}-${dd}`;
+    }
+    setMinDate();
+
+    // Scroll reveal for menu items
+    const revealItems = document.querySelectorAll('.menu-item.reveal');
+    const observer = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.2 }
+    );
+    revealItems.forEach((item, index) => {
+      item.style.transitionDelay = `${index * 90}ms`;
+      observer.observe(item);
+    });
+
+    // Toast
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2600);
+    }
+
+    // Reservation
+    function reserveTable(event) {
+      event.preventDefault();
+
+      const reservation = {
+        name: document.getElementById('name').value.trim(),
+        phone: document.getElementById('phone').value.trim(),
+        date: document.getElementById('date').value,
+        time: document.getElementById('time').value,
+        guests: document.getElementById('guests').value
+      };
+
+      if (!reservation.name || !reservation.phone || !reservation.date || !reservation.time) {
+        showToast('Please fill all fields correctly.');
+        return;
+      }
+
+      let reservations = JSON.parse(localStorage.getItem('reservations')) || [];
+      reservations.push(reservation);
+      localStorage.setItem('reservations', JSON.stringify(reservations));
+
+      showToast(`Reservation confirmed for ${reservation.name} on ${reservation.date} at ${reservation.time}.`);
+      event.target.reset();
+      setMinDate();
+    }
+
+    // THEME TOGGLE WITH LOCALSTORAGE + PREFERS-COLOR-SCHEME
+    const themeSwitch = document.getElementById('themeSwitch');
+    const root = document.documentElement;
+
+    // Load saved or system preference
+    function initTheme() {
+      const savedTheme = localStorage.getItem('pk-theme');
+      if (savedTheme === 'dark') {
+        root.classList.add('dark');
+        themeSwitch.checked = true;
+      } else if (savedTheme === 'light') {
+        root.classList.remove('dark');
+        themeSwitch.checked = false;
+      } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        root.classList.add('dark');
+        themeSwitch.checked = true;
+      }
+    }
+    initTheme();
+
+    themeSwitch.addEventListener('change', () => {
+      if (themeSwitch.checked) {
+        root.classList.add('dark');
+        localStorage.setItem('pk-theme', 'dark');
+      } else {
+        root.classList.remove('dark');
+        localStorage.setItem('pk-theme', 'light');
+      }
+    });
+  </script>
+
+</body>
+</html>
